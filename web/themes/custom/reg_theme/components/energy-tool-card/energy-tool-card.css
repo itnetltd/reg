@@ -82,23 +82,20 @@
   flex: 0 0 40px;
   place-items: center;
   color: var(--energy-tool-accent);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--energy-tool-tint);
 }
 
 .energy-tool-card__icon svg,
 .energy-tool-card__icon img {
-  width: 26px;
-  height: 26px;
+  width: 27px;
+  height: 27px;
   object-fit: contain;
 }
 
 .energy-tool-card__icon svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.2;
+  fill: currentColor;
+  stroke: none;
 }
 
 .energy-tool-card__status {
