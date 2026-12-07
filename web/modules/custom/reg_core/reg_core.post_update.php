@@ -1024,3 +1024,13 @@ function reg_core_post_update_translation_only_interface(?array &$sandbox = NULL
   $role->grantPermission('translate interface')->save();
   return 'Enabled Drupal user interface translation for REG Translation Only. Other roles and permissions are unchanged.';
 }
+
+
+/**
+ * Prevents center cropping of responsive news card photographs.
+ */
+function reg_core_post_update_uncropped_news_cards(?array &$sandbox = NULL): string {
+  require_once __DIR__ . '/reg_core.install';
+  reg_core_ensure_news_image_styles();
+  return 'News cards now use proportional, uncropped image derivatives. Original photographs and article hero styles are preserved.';
+}

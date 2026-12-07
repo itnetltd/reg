@@ -47,19 +47,17 @@
 }
 
 .reg-news-lead__media img,
-.reg-news-card__media img,
+.reg-news-card__media img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Keep the complete photograph visible, even on hover or keyboard focus. */
 .reg-news-article__hero img,
 .reg-news-gallery img {
   object-fit: cover;
   object-position: center;
   transition: transform .35s ease;
-}
-
-.reg-news-lead__media:hover img,
-.reg-news-lead__media:focus-visible img,
-.reg-news-card__media:hover img,
-.reg-news-card__media:focus-visible img {
-  transform: scale(1.025);
 }
 
 .reg-news-lead__body {

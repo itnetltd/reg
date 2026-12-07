@@ -628,6 +628,59 @@ function reg_core_ensure_news_image_styles(): void {
     ]);
     $responsive->save();
   }
+  reg_core_ensure_uncropped_news_card_styles();
+}
+
+/**
+ * Keeps news-card derivatives proportional and separate from article hero crops.
+ *
+ * New derivative IDs ensure older cropped files cannot be reused by browsers,
+ * reverse proxies or Drupal. Original files and article hero styles are intact.
+ */
+function reg_core_ensure_uncropped_news_card_styles(): void {
+  $styles = [
+    'reg_news_fit_large' => ['REG news full image (1200px maximum)', 1200],
+    'reg_news_fit_medium' => ['REG news full image (960px maximum)', 960],
+    'reg_news_fit_small' => ['REG news full image (720px maximum)', 720],
+  ];
+  foreach ($styles as $id => [$label, $size]) {
+    if (ImageStyle::load($id)) {
+      continue;
+    }
+    $style = ImageStyle::create(['name' => $id, 'label' => $label]);
+    $style->addImageEffect([
+      'id' => 'image_scale',
+      'weight' => 0,
+      'data' => [
+        'width' => $size,
+        'height' => $size,
+        'upscale' => FALSE,
+      ],
+    ]);
+    $style->save();
+  }
+
+  $mappings = [
+    'reg_news_featured' => ['reg_news_fit_large', 'reg_news_fit_medium', 'reg_news_fit_large'],
+    'reg_news_card' => ['reg_news_fit_medium', 'reg_news_fit_small', 'reg_news_fit_medium'],
+    'reg_news_thumbnail' => ['reg_news_fit_medium', 'reg_news_fit_medium', 'reg_news_fit_medium'],
+  ];
+  foreach ($mappings as $id => [$fallback, $mobile, $desktop]) {
+    $responsive = ResponsiveImageStyle::load($id);
+    if (!$responsive) {
+      continue;
+    }
+    $responsive->setFallbackImageStyle($fallback);
+    $responsive->addImageStyleMapping('reg_theme.mobile', '1x', [
+      'image_mapping_type' => 'image_style',
+      'image_mapping' => $mobile,
+    ]);
+    $responsive->addImageStyleMapping('reg_theme.desktop', '1x', [
+      'image_mapping_type' => 'image_style',
+      'image_mapping' => $desktop,
+    ]);
+    $responsive->save();
+  }
 }
 
 /**
