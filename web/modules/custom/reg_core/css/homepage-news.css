@@ -22,17 +22,42 @@
   min-width: 0;
   box-shadow: 0 6px 20px rgba(40, 23, 21, .04);
 }
-/* Proportional image areas: keep group photos and portrait posters intact. */
+/* Compact editorial layout: full foreground photos over their own soft backdrop.
+ * Secondary stories use side-by-side media and copy instead of tall banners.
+ */
+.reg-news-homepage.reg-news-homepage--visual .reg-news-card--homepage:not(.reg-news-card--featured) {
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  align-items: stretch;
+}
 .reg-news-homepage--visual .reg-news-card--homepage .reg-news-card__media {
+  position: relative;
+  isolation: isolate;
   flex: none;
-  min-height: 0;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  min-height: 168px;
+  aspect-ratio: auto;
+  overflow: hidden;
+  background: #312a28;
 }
 .reg-news-homepage--visual .reg-news-card--featured .reg-news-card__media {
+  min-height: 0;
   aspect-ratio: 4 / 3;
 }
+.reg-news-homepage--visual .reg-news-card__photo,
+.reg-news-homepage--visual .reg-news-card__photo-backdrop {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.reg-news-homepage--visual .reg-news-card__photo-backdrop {
+  z-index: 0;
+  overflow: hidden;
+  opacity: .65;
+}
+.reg-news-homepage--visual .reg-news-card__photo { z-index: 1; }
 .reg-news-homepage--visual .reg-news-card__media picture,
 .reg-news-homepage--visual .reg-news-card__media img {
   position: static;
@@ -40,9 +65,32 @@
   width: 100%;
   height: 100%;
 }
-.reg-news-homepage--visual .reg-news-card__media img {
+.reg-news-homepage--visual .reg-news-card__photo img {
   object-fit: contain;
   object-position: center;
+}
+.reg-news-homepage--visual .reg-news-card__photo-backdrop img {
+  object-fit: cover;
+  object-position: center;
+  filter: blur(18px);
+  transform: scale(1.16);
+}
+.reg-news-homepage--visual .reg-news-card--homepage:not(.reg-news-card--featured) h3 {
+  display: block;
+  overflow: visible;
+  font-size: 1rem;
+}
+.reg-news-homepage--visual .reg-news-card--homepage:not(.reg-news-card--featured) .reg-news-card__action {
+  padding-top: .25rem;
+}
+.reg-news-homepage--visual .reg-news-card__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0 0 .75rem;
+  font-size: .875rem;
+  line-height: 1.5;
 }
 .reg-news-homepage--visual .reg-news-card__body { min-width: 0; padding: 12px; }
 .reg-news-homepage--visual .reg-news-card--featured .reg-news-card__body { padding: 18px; }
@@ -143,7 +191,7 @@
 .reg-youtube-card__media { display: block; align-self: flex-start; width: min(100%, 144px); aspect-ratio: 16 / 9; flex: none; overflow: hidden; border-radius: 8px; }
 .reg-youtube-card__media img { width: 100%; height: 100%; object-fit: cover; }
 @media (min-width: 1101px) {
-  .reg-news-homepage.reg-news-homepage--visual { min-height: 480px; }
+  .reg-news-homepage.reg-news-homepage--visual { min-height: 0; }
 }
 @media (max-width: 1100px) {
   .reg-news-homepage.reg-news-homepage--visual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -154,6 +202,14 @@
   .reg-news-homepage--visual .reg-news-homepage__secondary,
   .reg-news-homepage--visual .reg-news-homepage__social { grid-column: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: auto; }
   .reg-news-homepage--visual > .reg-news-empty { grid-column: 1; }
+}
+@media (max-width: 440px) {
+  .reg-news-homepage.reg-news-homepage--visual .reg-news-card--homepage:not(.reg-news-card--featured) {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  }
+  .reg-news-homepage--visual .reg-news-card--homepage:not(.reg-news-card--featured) .reg-news-card__media { min-height: 152px; }
+  .reg-news-homepage--visual .reg-news-card--homepage:not(.reg-news-card--featured) .reg-news-card__body { padding: 10px; }
+  .reg-news-homepage--visual .reg-news-card--homepage:not(.reg-news-card--featured) h3 { font-size: .9375rem; }
 }
 
 .reg-youtube-card__date { display: block; margin-bottom: 6px; color: #6d5c59; font-size: .6875rem; }
