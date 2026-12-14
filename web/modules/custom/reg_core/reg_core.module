@@ -356,6 +356,18 @@ function reg_core_form_node_form_alter(array &$form, FormStateInterface $form_st
   \Drupal\reg_core\Procurement\TenderPlanWorkflow::form($form, $form_state);
   $node = $form_state->getFormObject()->getEntity();
   if ($node instanceof NodeInterface && $node->bundle() === 'reg_news') reg_core_news_editor_form($form);
+  if ($node instanceof NodeInterface && !$node->isNew() && !$node->isDefaultTranslation()
+    && $node->isDefaultTranslationAffectedOnly()
+    && isset(\Drupal::service('reg_core.translation_status_repository')->workspaceBundleOptions(FALSE)[$node->bundle()])) {
+    // Shared REG fields must not be submitted by a secondary-language form.
+    foreach ($node->getFieldDefinitions() as $name => $definition) {
+      if (str_starts_with($name, 'field_reg_') && !$definition->isTranslatable() && !$definition->isComputed()
+        && isset($form[$name])) {
+        $form[$name]['#access'] = FALSE;
+      }
+    }
+    $form['#entity_builders'][] = [\Drupal\reg_core\Translation\SharedTranslationFields::class, 'build'];
+  }
   if ($node instanceof NodeInterface && in_array($node->bundle(), ['reg_tender', 'reg_job'], TRUE)) {
     $form['#validate'][] = 'reg_core_plan_link_form_validate';
     if ($node->bundle() === 'reg_job' && !RecruitmentPlanWorkflow::enabled()) {
